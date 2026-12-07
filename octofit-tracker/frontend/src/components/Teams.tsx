@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getJson } from '../api/client.js';
 
-type Team = { _id?: string; name: string; mascot?: string; members: string[] };
+type Team = { _id?: string; name: string; mascot: string; members: string[] };
 type TeamState =
   | { status: 'loading' }
   | { status: 'error' }
@@ -34,7 +34,7 @@ export default function Teams() {
             ? <p>No teams yet.</p>
             : <ul>{state.teams.map((team, index) => (
               <li key={team._id ?? index}>
-                {team.name}{team.mascot && ` (${team.mascot})`}: {team.members.length} members
+                {team.name} ({team.mascot}): {team.members.length} members
               </li>
             ))}</ul>
         )}
