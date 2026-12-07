@@ -32,7 +32,7 @@ Record your plan here before editing code.
 
 - Presentation tier decision: Validate the presentation tier against the stable API contracts. Make the frontend test runner available, then run its tests;
 - Logic tier decision: Complete model validation and defaults to satisfy the data contract.
-- Data tier decision: NFA
+- Data tier decision: Correct missing required validation for User identity/goals, Team name/mascot, Activity fields, and Workout focus/duration/difficulty. 
 - Activity tracking approach: validate request fields and IDs/references before writing, persist valid records, compute activity points/time,
 - Team management approach:validate request fields and IDs/references before writing, persist valid records,  handle team members.
 - Leaderboard approach: Implement the leaderboard using activity-point totals, descending order, and 1-based ranks.
