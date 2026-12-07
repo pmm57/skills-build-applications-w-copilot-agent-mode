@@ -124,8 +124,8 @@ export async function suggestWorkouts(userEmail: string) {
     .sort({ occurredAt: -1 })
     .lean();
 
-  const goal = user.fitnessGoal?.toLowerCase();
-  const activityType = recentActivity?.type?.toLowerCase();
+  const goal = user.fitnessGoal?.trim().toLowerCase();
+  const activityType = recentActivity?.type?.trim().toLowerCase();
   let focus = goal;
 
   if (!focus && activityType) {
@@ -133,20 +133,18 @@ export async function suggestWorkouts(userEmail: string) {
       ? 'endurance'
       : activityType;
   }
-  if (!focus && activityType) {
-    focus = activityType;
+  if (!focus) {
+    return [];
   }
 
-  const workout = await Workout.findOne(
-    focus ? { focus } : {},
-  ).lean();
+  const workout = await Workout.findOne({ focus }).lean();
 
   if (!workout) {
     return [];
   }
 
   const reason = activityType
-    ? `Based on your recent ${activityType} activity and ${focus} goal`
+    ? `Based on your recent ${activityType} activity${goal ? ` and ${goal} goal` : ''}`
     : `Based on your ${focus} goal`;
 
   return [{ ...workout, reason }];
